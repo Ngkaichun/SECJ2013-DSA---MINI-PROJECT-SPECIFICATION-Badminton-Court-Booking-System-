@@ -3,7 +3,7 @@
 // Constructor
 UndoStack::UndoStack()
 {
-    top = NULL;
+    top = nullptr;
 }
 
 // Destructor
@@ -16,13 +16,13 @@ UndoStack::~UndoStack()
 void UndoStack::createStack()
 {
     destroyStack();
-    top = NULL;
+    top = nullptr;
 }
 
 // Check whether the stack is empty
 bool UndoStack::isEmpty()
 {
-    return (top == NULL);
+    return (top == nullptr);
 }
 
 // Insert a new action onto the stack

@@ -3,8 +3,8 @@
 // Constructor
 WaitingQueue::WaitingQueue()
 {
-    frontPtr = NULL;
-    backPtr = NULL;
+    frontPtr = nullptr;
+    backPtr = nullptr;
 }
 
 // Destructor
@@ -18,14 +18,14 @@ void WaitingQueue::createQueue()
 {
     destroyQueue();
 
-    frontPtr = NULL;
-    backPtr = NULL;
+    frontPtr = nullptr;
+    backPtr = nullptr;
 }
 
 // Check whether the queue is empty
 bool WaitingQueue::isEmpty()
 {
-    return (frontPtr == NULL);
+    return (frontPtr == nullptr);
 }
 
 // Insert a new item at the rear
@@ -36,7 +36,7 @@ void WaitingQueue::enQueue(WaitEntry newitem)
     newnode = new nodeQ;
 
     newnode->data = newitem;
-    newnode->next = NULL;
+    newnode->next = nullptr;
 
     if (isEmpty())
     {
@@ -69,9 +69,9 @@ bool WaitingQueue::deQueue(WaitEntry &deletedItem)
 
         delete delnode;
 
-        if (frontPtr == NULL)
+        if (frontPtr == nullptr)
         {
-            backPtr = NULL;
+            backPtr = nullptr;
         }
 
         return true;
@@ -131,7 +131,7 @@ void WaitingQueue::display()
 
     cout << "\n===== WAITING LIST =====" << endl;
 
-    while (currNode != NULL)
+    while (currNode != nullptr)
     {
         cout << "Position: " << position << endl;
         cout << "Matric No: " << currNode->data.matricNo << endl;

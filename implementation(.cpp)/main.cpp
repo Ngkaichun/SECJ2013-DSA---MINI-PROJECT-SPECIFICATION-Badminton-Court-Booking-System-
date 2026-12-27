@@ -26,7 +26,7 @@ class BookingSystem{
 // ---------- Input validation ----------
 
 // Read one line without surrounding spaces. Saves nothing and exits if input ends.
-static string readLine(const string &prompt){
+string readLine(const string &prompt){
     cout<<prompt;
     string s;
     if(!getline(cin, s)){
@@ -41,7 +41,7 @@ static string readLine(const string &prompt){
     return s.substr(a, b-a+1);
 }
 
-static bool allDigits(const string &s){
+bool allDigits(const string &s){
     if(s.empty()){
         return false;
     }
@@ -53,7 +53,7 @@ static bool allDigits(const string &s){
     return true;
 }
 
-static string toUpperText(string s){
+string toUpperText(string s){
     for(size_t i=0;i<s.length();i++){
         s[i]=(char)toupper((unsigned char)s[i]);
     }
@@ -61,7 +61,7 @@ static string toUpperText(string s){
 }
 
 // Whole number between low and high; asks again until valid
-static int readInt(const string &prompt, int low, int high){
+int readInt(const string &prompt, int low, int high){
     while(true){
         string s=readLine(prompt);
         if(allDigits(s) && s.length()<=9){
@@ -75,7 +75,7 @@ static int readInt(const string &prompt, int low, int high){
 }
 
 // Matric number: A, 2 digits, 2 letters, 4 digits (e.g. A25CS0290)
-static string readMatric(){
+string readMatric(){
     while(true){
         string s=toUpperText(readLine("Matric number >> "));
         if(s.length()==9 && s[0]=='A' && allDigits(s.substr(1,2)) &&
@@ -88,7 +88,7 @@ static string readMatric(){
 }
 
 // Name must not be empty or contain '|' (the file delimiter)
-static string readName(){
+string readName(){
     while(true){
         string s=readLine("Name >> ");
         if(!s.empty() && s.length()<=20 && s.find('|')==string::npos){
@@ -98,7 +98,7 @@ static string readName(){
     }
 }
 
-static string readPhone(){
+string readPhone(){
     while(true){
         string s=readLine("Phone number >> ");
         if(s.length()>=10 && s.length()<=11 && s[0]=='0' && allDigits(s)){
@@ -108,7 +108,7 @@ static string readPhone(){
     }
 }
 
-static string readDate(CourtManager &courts){
+string readDate(CourtManager &courts){
     courts.displayBookingDates();
     while(true){
         string s=readLine("Date (as shown above) >> ");
@@ -119,7 +119,7 @@ static string readDate(CourtManager &courts){
     }
 }
 
-static string readTime(CourtManager &courts, const string &date){
+string readTime(CourtManager &courts, const string &date){
     while(true){
         string s=readLine("Start time (HH:MM, e.g. 09:00) >> ");
         if(!courts.isValidTime(date, s)){
@@ -133,7 +133,7 @@ static string readTime(CourtManager &courts, const string &date){
 
 // ---------- Display helpers ----------
 
-static void displayArray(const Booking arr[], int n){
+void displayArray(const Booking arr[], int n){
     cout<<left<<setw(8)<<"ID"<<setw(12)<<"Matric No"<<setw(22)<<"Name"
         <<setw(9)<<"Court"<<setw(12)<<"Date"<<"Time"<<endl;
     cout<<string(75,'-')<<endl;
@@ -148,7 +148,7 @@ static void displayArray(const Booking arr[], int n){
 
 // ---------- Actions ----------
 
-static void joinWaitingList(BookingSystem &sys, const Booking &b){
+void joinWaitingList(BookingSystem &sys, const Booking &b){
     Booking arr[MAX_BOOKINGS];
     int n=sys.bookings.toArray(arr);
     bool taken=false;
@@ -186,7 +186,7 @@ static void joinWaitingList(BookingSystem &sys, const Booking &b){
 }
 
 // Ask for the slot, then either book it or join the waiting list
-static void bookOrWait(BookingSystem &sys, const string &matricNo, bool waitingOnly){
+void bookOrWait(BookingSystem &sys, const string &matricNo, bool waitingOnly){
     Booking b;
     b.matricNo=matricNo;
     b.studentName=readName();
@@ -221,14 +221,14 @@ static void bookOrWait(BookingSystem &sys, const string &matricNo, bool waitingO
 }
 
 // True if the student holds at least one booking (sequential search on an array copy)
-static bool hasBookings(BookingSystem &sys, const string &matricNo){
+bool hasBookings(BookingSystem &sys, const string &matricNo){
     Booking arr[MAX_BOOKINGS];
     int n=sys.bookings.toArray(arr);
     return SequenceSearch(matricNo, arr, n)!=-1;
 }
 
 // matricNo is "" for the admin
-static void cancelFlow(BookingSystem &sys, const string &matricNo){
+void cancelFlow(BookingSystem &sys, const string &matricNo){
     string id=toUpperText(readLine("Booking ID to cancel (e.g. B0001) >> "));
     if(cancelBooking(sys.bookings, sys.undo, sys.waitQueue, id, matricNo)){
         sys.save();
@@ -236,7 +236,7 @@ static void cancelFlow(BookingSystem &sys, const string &matricNo){
 }
 
 // Reverse the most recent booking or cancellation of this login session
-static void undoLast(BookingSystem &sys){
+void undoLast(BookingSystem &sys){
     string type;
     Booking b;
     if(!sys.undo.stackTop(type, b)){
@@ -283,7 +283,7 @@ static void undoLast(BookingSystem &sys){
     sys.save();
 }
 
-static void searchMenu(BookingSystem &sys){
+void searchMenu(BookingSystem &sys){
     Booking arr[MAX_BOOKINGS];
     int n=sys.bookings.toArray(arr);    // already in ascending ID order
 
@@ -319,7 +319,7 @@ static void searchMenu(BookingSystem &sys){
     }
 }
 
-static void sortMenu(BookingSystem &sys){
+void sortMenu(BookingSystem &sys){
     Booking arr[MAX_BOOKINGS];
     int n=sys.bookings.toArray(arr);
     if(n==0){
@@ -343,7 +343,7 @@ static void sortMenu(BookingSystem &sys){
     displayArray(arr, n);
 }
 
-static void maintenanceMenu(BookingSystem &sys){
+void maintenanceMenu(BookingSystem &sys){
     sys.courts.displayCourtStatus();
     int hall=readInt("Hall (1-2) >> ", 1, NUM_HALLS);
     int court=readInt("Court (1-4) >> ", 1, COURTS_PER_HALL);
@@ -355,7 +355,7 @@ static void maintenanceMenu(BookingSystem &sys){
 
 // ---------- Menus ----------
 
-static void studentMenu(BookingSystem &sys){
+void studentMenu(BookingSystem &sys){
     string matric=readMatric();
     int choice;
     do{
@@ -380,7 +380,7 @@ static void studentMenu(BookingSystem &sys){
     sys.undo.createStack();     // empty the undo history on logout
 }
 
-static void adminMenu(BookingSystem &sys){
+void adminMenu(BookingSystem &sys){
     if(readLine("Admin PIN >> ")!=to_string(ADMIN_PIN)){
         cout<<"Wrong PIN."<<endl;
         return;

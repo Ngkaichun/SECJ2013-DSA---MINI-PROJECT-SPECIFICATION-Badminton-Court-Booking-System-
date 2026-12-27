@@ -5,7 +5,7 @@
 using namespace std;
 
 // Lower-case copy, so "ali" and "Ali" sort together
-static string toLowerText(string s){
+string toLowerText(string s){
     for(size_t i=0;i<s.length();i++){
         s[i]=(char)tolower((unsigned char)s[i]);
     }
@@ -13,7 +13,7 @@ static string toLowerText(string s){
 }
 
 // True if a comes strictly before b by date, then time
-static bool earlier(const Booking &a, const Booking &b){
+bool earlier(const Booking &a, const Booking &b){
     if(a.date!=b.date){
         return a.date<b.date;
     }
@@ -21,7 +21,7 @@ static bool earlier(const Booking &a, const Booking &b){
 }
 
 // True if a comes strictly before b for the chosen key
-static bool comesBefore(const Booking &a, const Booking &b, int key){
+bool comesBefore(const Booking &a, const Booking &b, int key){
     if(key==BY_NAME){
         return toLowerText(a.studentName)<toLowerText(b.studentName);
     }

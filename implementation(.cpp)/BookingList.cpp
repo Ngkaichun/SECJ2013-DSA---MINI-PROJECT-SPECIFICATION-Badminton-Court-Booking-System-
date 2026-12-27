@@ -127,7 +127,7 @@ int BookingList::DeleteNode(const string &bookingID, Booking &b){
 }
 
 // Print one booking as a table row
-static void printBookingRow(const Booking &b){
+void printBookingRow(const Booking &b){
     cout<<left<<setw(8)<<b.bookingID
         <<setw(12)<<b.matricNo
         <<setw(22)<<b.studentName
@@ -136,7 +136,7 @@ static void printBookingRow(const Booking &b){
         <<b.startTime<<"-"<<b.startTime.substr(0,2)<<":50"<<endl;
 }
 
-static void printBookingHeader(){
+void printBookingHeader(){
     cout<<left<<setw(8)<<"ID"
         <<setw(12)<<"Matric No"
         <<setw(22)<<"Name"
