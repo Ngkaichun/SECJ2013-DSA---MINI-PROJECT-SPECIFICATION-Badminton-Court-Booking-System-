@@ -90,7 +90,7 @@ void CourtManager::displayCourtStatus()
 
     for (int i = 0; i < 2; i++)
     {
-        cout << "\nHall " << i + 1 << endl;
+        cout << "Hall " << i + 1 << endl;
 
         for (int j = 0; j < 4; j++)
         {
@@ -105,6 +105,8 @@ void CourtManager::displayCourtStatus()
                 cout << "Maintenance" << endl;
             }
         }
+
+        cout << endl;
     }
 }
 
