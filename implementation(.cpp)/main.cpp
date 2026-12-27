@@ -7,7 +7,7 @@
 #include "BookingList.h"
 #include "BookingFlow.h"
 #include "FileManager.h"
-#include "Search.h"
+#include "BookingSearch.h"
 #include "Sort.h"
 using namespace std;
 

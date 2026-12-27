@@ -1,6 +1,6 @@
 // Member C: searching on an array copy of the bookings (made by BookingList::toArray).
-#ifndef SEARCH_H
-#define SEARCH_H
+#ifndef BOOKINGSEARCH_H
+#define BOOKINGSEARCH_H
 
 #include <string>
 #include "Booking.h"

@@ -1,5 +1,5 @@
 // Member C: sequential search and binary search (Chapter 6).
-#include "Search.h"
+#include "BookingSearch.h"
 
 // O(n): compare each element in turn
 int SequenceSearch(const string &matricNo, const Booking arr[], int n, int start){
