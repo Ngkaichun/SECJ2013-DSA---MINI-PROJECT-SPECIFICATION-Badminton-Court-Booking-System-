@@ -134,21 +134,13 @@ void WaitingQueue::display()
     while (currNode != NULL)
     {
         cout << "Position: " << position << endl;
-        cout << "Matric No: "
-             << currNode->data.matricNo << endl;
-        cout << "Student Name: "
-             << currNode->data.studentName << endl;
-        cout << "Phone No: "
-             << currNode->data.phoneNo << endl;
-        cout << "Hall: "
-             << currNode->data.hall << endl;
-        cout << "Court No: "
-             << currNode->data.courtNo << endl;
-        cout << "Date: "
-             << currNode->data.date << endl;
-        cout << "Start Time: "
-             << currNode->data.startTime << endl;
-
+        cout << "Matric No: " << currNode->data.matricNo << endl;
+        cout << "Student Name: " << currNode->data.studentName << endl;
+        cout << "Phone No: " << currNode->data.phoneNo << endl;
+        cout << "Hall: " << currNode->data.hall << endl;
+        cout << "Court No: " << currNode->data.courtNo << endl;
+        cout << "Date: " << currNode->data.date << endl;
+        cout << "Start Time: " << currNode->data.startTime << endl;
         cout << "------------------------" << endl;
 
         currNode = currNode->next;
