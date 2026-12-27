@@ -1,7 +1,6 @@
 #include "CourtManager.h"
 #include "BookingList.h"
 #include <iomanip>
-#include <ctime>
 
 // Constructor
 CourtManager::CourtManager()
@@ -15,22 +14,15 @@ CourtManager::CourtManager()
         }
     }
 
-    // Booking dates: today and the next 7 days
-    time_t now = time(0);
-    tm today = *localtime(&now);
-    today.tm_hour = 12;
-
-    for (int i = 0; i < 8; i++)
-    {
-        tm day = today;
-        day.tm_mday += i;
-        mktime(&day);   // handles month and year changes
-
-        char text[11];
-        strftime(text, sizeof(text), "%Y-%m-%d", &day);
-        bookingDates[i] = text;
-        weekendFlags[i] = (day.tm_wday == 0 || day.tm_wday == 6);
-    }
+    // Initialize booking dates
+    bookingDates[0] = "2026-12-1"; // sunday
+    bookingDates[1] = "2026-12-2"; // monday
+    bookingDates[2] = "2026-12-3"; // tuesday
+    bookingDates[3] = "2026-12-4"; // wednesday
+    bookingDates[4] = "2026-12-5"; // thursday
+    bookingDates[5] = "2026-12-6"; // friday
+    bookingDates[6] = "2026-12-7"; // saturday
+    bookingDates[7] = "2026-12-8"; // sunday
 
     // Initialize weekday time slots
     weekdaySlots[0] = "08:00";
@@ -133,14 +125,7 @@ bool CourtManager::isValidDate(string date)
 // Check whether the selected date is a weekend
 bool CourtManager::isWeekend(string date)
 {
-    for (int i = 0; i < 8; i++)
-    {
-        if (bookingDates[i] == date)
-        {
-            return weekendFlags[i];
-        }
-    }
-    return false;
+    return (date == bookingDates[0] || date == bookingDates[6] || date == bookingDates[7]);
 }
 
 // Validate booking time using sequential search

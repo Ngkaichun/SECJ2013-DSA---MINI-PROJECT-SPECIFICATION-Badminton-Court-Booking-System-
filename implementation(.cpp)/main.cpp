@@ -122,10 +122,12 @@ static string readDate(CourtManager &courts){
 static string readTime(CourtManager &courts, const string &date){
     while(true){
         string s=readLine("Start time (HH:MM, e.g. 09:00) >> ");
-        if(courts.isValidTime(date, s)){
+        if(!courts.isValidTime(date, s)){
+            cout<<"Not a valid slot. Use HH:MM, e.g. 09:00. Weekdays 08:00-22:00; weekends 08:00-12:00 and 14:00-18:00."<<endl;
+        }
+        else{
             return s;
         }
-        cout<<"Not a slot on that day. Weekends have no 13:00 and end after 18:00."<<endl;
     }
 }
 
@@ -216,6 +218,13 @@ static void bookOrWait(BookingSystem &sys, const string &matricNo, bool waitingO
             joinWaitingList(sys, b);
         }
     }
+}
+
+// True if the student holds at least one booking (sequential search on an array copy)
+static bool hasBookings(BookingSystem &sys, const string &matricNo){
+    Booking arr[MAX_BOOKINGS];
+    int n=sys.bookings.toArray(arr);
+    return SequenceSearch(matricNo, arr, n)!=-1;
 }
 
 // matricNo is "" for the admin
@@ -359,7 +368,10 @@ static void studentMenu(BookingSystem &sys){
         switch(choice){
             case 1: sys.courts.showTimetable(readDate(sys.courts), sys.bookings); break;
             case 2: bookOrWait(sys, matric, false); break;
-            case 3: sys.bookings.DisplayByStudent(matric); cancelFlow(sys, matric); break;
+            case 3:
+                sys.bookings.DisplayByStudent(matric);
+                if(hasBookings(sys, matric)) cancelFlow(sys, matric);   // nothing to cancel otherwise
+                break;
             case 4: sys.bookings.DisplayByStudent(matric); break;
             case 5: bookOrWait(sys, matric, true); break;
             case 6: undoLast(sys); break;
@@ -385,7 +397,10 @@ static void adminMenu(BookingSystem &sys){
             case 1: sys.bookings.DisplayList(); break;
             case 2: searchMenu(sys); break;
             case 3: sortMenu(sys); break;
-            case 4: sys.bookings.DisplayList(); cancelFlow(sys, ""); break;
+            case 4:
+                sys.bookings.DisplayList();
+                if(!sys.bookings.IsEmpty()) cancelFlow(sys, "");       // nothing to cancel otherwise
+                break;
             case 5: sys.waitQueue.display(); break;
             case 6: maintenanceMenu(sys); break;
             case 7: sys.courts.showUsageStatistics(readDate(sys.courts), sys.bookings); break;

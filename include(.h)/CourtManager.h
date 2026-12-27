@@ -13,7 +13,6 @@ class CourtManager
         bool open[2][4];
 
         string bookingDates[8];
-        bool weekendFlags[8];
         string weekdaySlots[15];
         string weekendSlots[10];
 
